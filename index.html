@@ -591,6 +591,24 @@
     @media (prefers-reduced-motion: reduce) {
       .download-btn { transition: none; }
     }
+
+    .alt-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 8px;
+      margin-top: 10px;
+    }
+
+    .alt-links .plain-link { margin-top: 0; }
+    .alt-sep { color: #8aa096; font-size: 12px; }
+
+    .alt-note {
+      margin: 7px 2px 0;
+      color: var(--muted);
+      font-size: 10.5px;
+      line-height: 1.65;
+    }
   </style>
 </head>
 <body>
@@ -645,13 +663,18 @@
         <div class="size-tag"><b>69.2 MiB</b>72,577,466 字节</div>
       </div>
 
-      <a id="downloadBtn" class="download-btn" href="https://github.com/qq630199078/location-download/releases/download/v1.12.4/location-1.12.4.apk" download="位置速查1.12.4.apk" type="application/vnd.android.package-archive">
+      <a id="downloadBtn" class="download-btn" href="https://gh-proxy.com/https://github.com/qq630199078/location-download/releases/download/v1.12.4/location-1.12.4.apk" download="位置速查1.12.4.apk" type="application/vnd.android.package-archive">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M4 20h16"></path></svg>
-        下载安卓安装包 <small>APK</small>
+        下载安卓安装包 <small>国内加速</small>
       </a>
       <p class="micro">下载完成后点开文件按提示安装；首次安装需允许“安装未知应用”。</p>
 
-      <a class="plain-link" href="https://github.com/qq630199078/location-download/releases/download/v1.12.4/location-1.12.4.apk" download="位置速查1.12.4.apk">下载没有反应？点这里直接下载</a>
+      <div class="alt-links">
+        <a class="plain-link" href="https://ghfast.top/https://github.com/qq630199078/location-download/releases/download/v1.12.4/location-1.12.4.apk" download="位置速查1.12.4.apk">备用加速线路</a>
+        <span class="alt-sep" aria-hidden="true">·</span>
+        <a class="plain-link" href="https://github.com/qq630199078/location-download/releases/download/v1.12.4/location-1.12.4.apk" download="位置速查1.12.4.apk">官方线路（较慢）</a>
+      </div>
+      <p class="alt-note">主按钮走国内 GitHub 加速线路（第三方服务）。加速包已核对 SHA-256 与正式包一致；如某条线路失效，请换一条。</p>
     </section>
 
     <section class="stats" aria-label="内容规模">
