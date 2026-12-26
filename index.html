@@ -584,102 +584,6 @@
 
     .copy-btn:hover { border-color: var(--line-strong); }
 
-    .dl-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 1000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: rgba(8, 38, 32, 0.62);
-    }
-
-    .dl-overlay[hidden] { display: none !important; }
-
-    .dl-panel {
-      width: min(100%, 360px);
-      padding: 22px 20px 18px;
-      border: 1px solid rgba(234, 201, 143, 0.62);
-      border-radius: 22px;
-      background: var(--card);
-      box-shadow: 0 24px 64px rgba(4, 30, 25, 0.36);
-      text-align: center;
-    }
-
-    .dl-panel h2 {
-      margin: 0 0 6px;
-      font-size: 19px;
-      font-weight: 800;
-    }
-
-    .dl-msg {
-      margin: 0 0 14px;
-      color: #49655c;
-      font-size: 12.5px;
-      line-height: 1.7;
-    }
-
-    .dl-bar {
-      height: 9px;
-      border-radius: 99px;
-      background: #e9e2d4;
-      overflow: hidden;
-    }
-
-    .dl-fill {
-      width: 0%;
-      height: 100%;
-      border-radius: 99px;
-      background: linear-gradient(90deg, var(--green), #2b8a75);
-      transition: width 0.2s linear;
-    }
-
-    .dl-pct {
-      margin: 8px 0 14px;
-      color: #49655c;
-      font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
-      font-size: 12px;
-      font-weight: 600;
-    }
-
-    .dl-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .dl-btn {
-      min-height: 42px;
-      padding: 0 18px;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: transparent;
-      color: var(--green);
-      font: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .dl-save {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 44px;
-      padding: 0 18px;
-      border-radius: 13px;
-      background: var(--green);
-      color: #fff;
-      font-size: 14px;
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    .dl-save[hidden] { display: none !important; }
-
     @media (min-width: 420px) {
       .page { padding-top: 24px; }
       .download-card { padding: 22px 20px 18px; }
@@ -786,19 +690,6 @@
     </footer>
   </main>
 
-  <div id="dlOverlay" class="dl-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="dlTitle">
-    <div class="dl-panel">
-      <h2 id="dlTitle">正在下载安装包</h2>
-      <p id="dlMsg" class="dl-msg">请保持页面打开，下载完成后会自动保存。</p>
-      <div class="dl-bar" aria-hidden="true"><div id="dlFill" class="dl-fill"></div></div>
-      <p id="dlPct" class="dl-pct">0% · 0.0 / 69.2 MB</p>
-      <div class="dl-actions">
-        <a id="dlSave" class="dl-save" href="#" download="位置速查1.12.4.apk" hidden>保存安装包</a>
-        <button type="button" id="dlCancel" class="dl-btn">取消</button>
-      </div>
-    </div>
-  </div>
-
   <script>
     window.__DL_MIRRORS = [{"url": "https://gh-proxy.com/https://github.com/qq630199078/location-download/releases/download/v1.12.4/location-1.12.4.apk", "probe": true}, {"url": "https://gh.monlor.com/https://github.com/qq630199078/location-download/releases/download/v1.12.4/location-1.12.4.apk", "probe": true}, {"url": "https://gh-proxy.org/https://github.com/qq630199078/location-download/releases/download/v1.12.4/location-1.12.4.apk", "probe": true}, {"url": "https://edgeone.gh-proxy.org/https://github.com/qq630199078/location-download/releases/download/v1.12.4/location-1.12.4.apk", "probe": true}, {"url": "https://ghproxy.monkeyray.net/https://github.com/qq630199078/location-download/releases/download/v1.12.4/location-1.12.4.apk", "probe": true}, {"url": "https://ghfile.geekertao.top/https://github.com/qq630199078/location-download/releases/download/v1.12.4/location-1.12.4.apk", "probe": false}, {"url": "https://ghproxy.io/https://github.com/qq630199078/location-download/releases/download/v1.12.4/location-1.12.4.apk", "probe": false}, {"url": "https://gh-proxy.cn/https://github.com/qq630199078/location-download/releases/download/v1.12.4/location-1.12.4.apk", "probe": false}, {"url": "https://ghproxy.net/https://github.com/qq630199078/location-download/releases/download/v1.12.4/location-1.12.4.apk", "probe": false}, {"url": "https://ghfast.top/https://github.com/qq630199078/location-download/releases/download/v1.12.4/location-1.12.4.apk", "probe": false}, {"url": "https://wget.la/https://github.com/qq630199078/location-download/releases/download/v1.12.4/location-1.12.4.apk", "probe": false}, {"url": "https://gh.llkk.cc/https://github.com/qq630199078/location-download/releases/download/v1.12.4/location-1.12.4.apk", "probe": false}, {"url": "https://github.moeyy.xyz/https://github.com/qq630199078/location-download/releases/download/v1.12.4/location-1.12.4.apk", "probe": false}];
   </script>
@@ -857,23 +748,25 @@
   <script>
     (function () {
       var mirrors = window.__DL_MIRRORS || [];
-      var isWechat = /MicroMessenger/i.test(navigator.userAgent || '');
+      if (!mirrors.length) return;
+      if (/MicroMessenger/i.test(navigator.userAgent || '')) return;
+
       var btn = document.getElementById('downloadBtn');
       var alt = document.getElementById('altDownloadBtn');
-      if (!mirrors.length || isWechat || !btn || !alt) return;
+      if (!btn || !alt) return;
 
       var order = mirrors.slice();
       var altIndex = 1;
-      var probesPassed = false;
 
       function applyOrder() {
         btn.href = order[0].url;
         alt.href = order[altIndex % order.length].url;
       }
+
       applyOrder();
 
-      // 自动测速：只测支持跨域读取的入口（128KB 小范围），选出当前较快的作为主入口。
-      // 其余入口保留在“换一个入口再试”中按顺序轮换。
+      // 页面加载时对支持跨域的入口做 128KB 小范围测速，把当前较快的排在第一位；
+      // 主按钮仍是普通 APK 链接，由浏览器按原生下载/安装流程处理。
       if (window.fetch && window.Promise) {
         var probes = [];
         for (var i = 0; i < order.length && probes.length < 6; i++) {
@@ -913,7 +806,6 @@
             if (results[j]) ok.push(results[j]);
           }
           if (!ok.length) return;
-          probesPassed = true;
           ok.sort(function (a, b) { return a.ms - b.ms; });
           var sorted = [];
           var added = {};
@@ -930,7 +822,7 @@
         });
       }
 
-      // 每次点“换一个入口”先走当前 href；稍后把下一次入口切到下一个，
+      // 每次点“换一个入口”：本次使用当前 href；900ms 后把下一次的入口切到下一个，
       // 用户可以连续点击，逐个尝试全部备用入口。
       alt.addEventListener('click', function () {
         var usedIndex = altIndex;
@@ -941,254 +833,6 @@
             alt.href = order[altIndex].url;
           }
         }, 900);
-      });
-
-      // ---------- 分片并行下载（仅当测速入口可用时启用；否则仍走普通下载链接） ----------
-      var overlay = document.getElementById('dlOverlay');
-      var msg = document.getElementById('dlMsg');
-      var fill = document.getElementById('dlFill');
-      var pct = document.getElementById('dlPct');
-      var cancel = document.getElementById('dlCancel');
-      var save = document.getElementById('dlSave');
-      if (!overlay || !msg || !fill || !pct || !cancel || !save) return;
-
-      var FILE_SIZE = 72577466;
-      var SHA256 = 'a79ba3f6159ced862757af555827e132c6145597a5011159cb0f065eb2a84e25';
-      var CHUNK = 4 * 1024 * 1024;
-      var CONCURRENCY = 8;
-
-      var busy = false;
-      var activeRun = 0;
-      var controllers = [];
-
-      var canChunk = !!(window.fetch && window.AbortController && window.Blob &&
-        window.crypto && window.crypto.subtle && window.ReadableStream &&
-        window.URL && URL.createObjectURL && window.Uint8Array && window.FileReader);
-
-      function corsUrls() {
-        return order.filter(function (m) { return m.probe; }).map(function (m) { return m.url; });
-      }
-      function fmtMB(n) { return (n / 1048576).toFixed(1); }
-      function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
-
-      function updateProgress(loaded) {
-        var p = Math.min(100, Math.floor(loaded / FILE_SIZE * 100));
-        fill.style.width = p + '%';
-        pct.textContent = p + '% · ' + fmtMB(loaded) + ' / 69.2 MB';
-      }
-
-      function abortAll() {
-        for (var i = 0; i < controllers.length; i++) {
-          try { controllers[i].abort(); } catch (e) {}
-        }
-        controllers = [];
-      }
-
-      function closeOverlay() {
-        overlay.hidden = true;
-        busy = false;
-        save.hidden = true;
-        save.removeAttribute('href');
-      }
-
-      function showFail(text) {
-        activeRun++;
-        abortAll();
-        busy = false;
-        msg.textContent = text;
-        cancel.textContent = '关闭';
-        save.href = btn.href;
-        save.textContent = '改用普通下载';
-        save.hidden = false;
-      }
-
-      function resetOverlay() {
-        overlay.hidden = false;
-        fill.style.width = '0%';
-        pct.textContent = '0% · 0.0 / 69.2 MB';
-        msg.textContent = '请保持页面打开，下载完成后会自动保存。';
-        cancel.textContent = '取消';
-        save.textContent = '保存安装包';
-        save.hidden = true;
-        save.removeAttribute('href');
-      }
-
-      function blobToArrayBuffer(blob) {
-        if (blob.arrayBuffer) return blob.arrayBuffer();
-        return new Promise(function (resolve, reject) {
-          var fr = new FileReader();
-          fr.onload = function () { resolve(fr.result); };
-          fr.onerror = function () { reject(fr.error || new Error('read')); };
-          fr.readAsArrayBuffer(blob);
-        });
-      }
-
-      function startDownload() {
-        if (busy) return;
-        var urls = corsUrls();
-        if (!urls.length) return;
-
-        busy = true;
-        resetOverlay();
-        var run = ++activeRun;
-        var totalChunks = Math.ceil(FILE_SIZE / CHUNK);
-        var chunks = [];
-        var i;
-        for (i = 0; i < totalChunks; i++) {
-          chunks.push({ start: i * CHUNK, end: Math.min(FILE_SIZE - 1, (i + 1) * CHUNK - 1), got: 0, buf: null });
-        }
-        var completed = 0;
-        var nextChunk = 0;
-        var firstErr = null;
-
-        function loadedBytes() {
-          var n = completed;
-          for (var z = 0; z < chunks.length; z++) n += chunks[z].got;
-          return n;
-        }
-
-        function tick() {
-          if (activeRun !== run) return;
-          updateProgress(loadedBytes());
-        }
-
-        async function fetchChunk(index) {
-          var c = chunks[index];
-          var attempts = urls.length * 2;
-          var lastErr = null;
-
-          for (var a = 0; a < attempts; a++) {
-            if (activeRun !== run) throw new Error('aborted');
-            var url = urls[(index + a) % urls.length];
-            var ctrl = new AbortController();
-            controllers.push(ctrl);
-            var timer = null;
-            var aborted = false;
-            ctrl.signal.addEventListener('abort', function () { aborted = true; });
-
-            function arm(ms) {
-              if (timer) clearTimeout(timer);
-              timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, ms);
-            }
-
-            try {
-              arm(20000);
-              var res = await fetch(url, {
-                headers: { Range: 'bytes=' + c.start + '-' + c.end },
-                cache: 'no-store',
-                signal: ctrl.signal
-              });
-              if (!(res.status === 206 || res.status === 200)) throw new Error('HTTP ' + res.status);
-              if (res.status === 200 && FILE_SIZE > CHUNK) throw new Error('range ignored');
-              if (!res.body || !res.body.getReader) throw new Error('no stream');
-
-              var reader = res.body.getReader();
-              var pieces = [];
-              var got = 0;
-              c.got = 0;
-              while (true) {
-                var part = await reader.read();
-                if (part.done) break;
-                pieces.push(part.value);
-                got += part.value.length;
-                c.got = got;
-                tick();
-                arm(15000);
-              }
-              if (timer) clearTimeout(timer);
-              if (got !== c.end - c.start + 1) throw new Error('length');
-
-              var merged = new Uint8Array(got);
-              var off = 0;
-              for (var k = 0; k < pieces.length; k++) {
-                merged.set(pieces[k], off);
-                off += pieces[k].length;
-              }
-              c.buf = merged;
-              completed += got;
-              c.got = 0;
-              tick();
-              controllers = controllers.filter(function (x) { return x !== ctrl; });
-              msg.textContent = '正在下载安装包，请保持页面打开…';
-              return;
-            } catch (err) {
-              if (timer) clearTimeout(timer);
-              controllers = controllers.filter(function (x) { return x !== ctrl; });
-              c.got = 0;
-              tick();
-              if (activeRun !== run) throw new Error('aborted');
-              lastErr = err;
-              if (!aborted) msg.textContent = '网络不稳定，正在自动重试…';
-              await sleep(250);
-            }
-          }
-          throw lastErr || new Error('mirror failed');
-        }
-
-        function worker() {
-          if (activeRun !== run) return Promise.resolve();
-          var index = nextChunk++;
-          if (index >= totalChunks) return Promise.resolve();
-          return fetchChunk(index).then(worker).catch(function (err) {
-            if (!firstErr) firstErr = err;
-          });
-        }
-
-        function assemble() {
-          if (activeRun !== run) return Promise.resolve();
-          msg.textContent = '下载完成，正在校验安装包…';
-          var blob;
-          try {
-            blob = new Blob(chunks.map(function (c) { return c.buf; }), { type: 'application/vnd.android.package-archive' });
-          } catch (err) {
-            throw new Error('blob');
-          }
-          return blobToArrayBuffer(blob).then(function (ab) {
-            return window.crypto.subtle.digest('SHA-256', ab).then(function (digest) {
-              var bytes = new Uint8Array(digest);
-              var hex = '';
-              for (var h = 0; h < bytes.length; h++) hex += ('0' + bytes[h].toString(16)).slice(-2);
-              if (hex !== SHA256) throw new Error('sha');
-              if (activeRun !== run) return;
-              var url = URL.createObjectURL(blob);
-              save.href = url;
-              save.hidden = false;
-              msg.textContent = '校验通过，正在保存安装包。如未开始，请点“保存安装包”。';
-              try { save.click(); } catch (e) {}
-              cancel.textContent = '关闭';
-              busy = false;
-              activeRun++;
-            });
-          });
-        }
-
-        var workers = [];
-        for (var w = 0; w < CONCURRENCY; w++) workers.push(worker());
-        Promise.all(workers).then(function () {
-          if (activeRun !== run) return;
-          if (firstErr) throw firstErr;
-          return assemble();
-        }).catch(function () {
-          if (activeRun === run) {
-            showFail('下载没有成功。请点“换一个入口再试”，或刷新页面重试。');
-          }
-        });
-      }
-
-      btn.addEventListener('click', function (e) {
-        if (!canChunk || !corsUrls().length) return;
-        e.preventDefault();
-        startDownload();
-      });
-
-      cancel.addEventListener('click', function () {
-        if (busy) {
-          activeRun++;
-          abortAll();
-          closeOverlay();
-        } else {
-          closeOverlay();
-        }
       });
     })();
   </script>
