@@ -54,7 +54,7 @@
       justify-content: space-between;
       gap: 12px;
       min-height: 44px;
-      margin-bottom: 26px;
+      margin-bottom: 12px;
     }
 
     .brand {
@@ -131,7 +131,7 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 6px 8px;
-      margin-top: 18px;
+      margin: 0 0 18px;
     }
 
     .chip {
@@ -154,7 +154,7 @@
     }
 
     .download-card {
-      margin-top: 26px;
+      margin-top: 0;
       padding: 18px 16px 15px;
       border: 1px solid rgba(234, 201, 143, 0.46);
       border-radius: 24px;
@@ -162,12 +162,15 @@
       box-shadow: var(--shadow);
     }
 
-    html.is-wechat #downloadCard {
+    html.is-wechat #downloadCard,
+    html.is-wechat #installBlock,
+    html.is-wechat .stats,
+    html.is-wechat details {
       display: none;
     }
 
     .wechat-guide {
-      margin-top: 26px;
+      margin-top: 0;
       padding: 19px 17px 16px;
       border: 1px solid rgba(201, 154, 78, 0.55);
       border-radius: 24px;
@@ -591,24 +594,6 @@
     @media (prefers-reduced-motion: reduce) {
       .download-btn { transition: none; }
     }
-
-    .alt-links {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 4px 8px;
-      margin-top: 10px;
-    }
-
-    .alt-links .plain-link { margin-top: 0; }
-    .alt-sep { color: #8aa096; font-size: 12px; }
-
-    .alt-note {
-      margin: 7px 2px 0;
-      color: var(--muted);
-      font-size: 10.5px;
-      line-height: 1.65;
-    }
   </style>
 </head>
 <body>
@@ -621,17 +606,12 @@
       <span class="badge">内部下载页</span>
     </header>
 
-    <section class="hero">
-      <p class="eyebrow">离线设备位置速查</p>
-      <h1>扫码，把<span>位置速查</span><br>装进手机</h1>
-      <p class="lead">输入 KKS 码，快速找到设备位置、厂房平面图和流程图。安装后完全离线使用，不需要联网。</p>
-      <div class="meta-row">
-        <span class="chip"><strong>v1.12.4</strong></span>
-        <span class="chip">更新 2026-12-21</span>
-        <span class="chip">Android 7.0 及以上</span>
-        <span class="chip">离线可用</span>
-      </div>
-    </section>
+    <div class="meta-row" aria-label="版本信息">
+      <span class="chip"><strong>v1.12.4</strong></span>
+      <span class="chip">更新 2026-12-21</span>
+      <span class="chip">Android 7.0 及以上</span>
+      <span class="chip">离线可用</span>
+    </div>
 
     <section id="wechatGuide" class="wechat-guide" hidden aria-label="微信内打开提示">
       <div class="wg-top">
@@ -639,11 +619,11 @@
         <span class="wg-version">v1.12.4 · 安卓版</span>
       </div>
       <h2>在微信里，这样下载</h2>
-      <p class="wg-lead">微信不允许网页直接下载 APK 安装包。请用微信右上角的菜单，改用手机浏览器打开本页，再点下载。</p>
+      <p class="wg-lead">微信里不能直接下载 APK。请按下面 3 步，切到手机浏览器打开本页，再点下载。</p>
       <div class="wg-steps">
         <div class="wg-step"><span class="wg-num">1</span><div><b>点右上角「···」</b><small>在微信窗口的最右上角</small></div></div>
         <div class="wg-step"><span class="wg-num">2</span><div><b>点「在浏览器打开」</b><small>选择手机自带的浏览器</small></div></div>
-        <div class="wg-step"><span class="wg-num">3</span><div><b>点「下载安卓安装包」</b><small>浏览器里下载，文件名是正常的 .apk</small></div></div>
+        <div class="wg-step"><span class="wg-num">3</span><div><b>点「下载安卓安装包」</b><small>下载正常的 .apk 文件，不用改名</small></div></div>
       </div>
       <button type="button" id="copyWechatLink" class="download-btn wg-copy">复制本页链接</button>
       <p class="micro">复制后也可以粘贴到手机浏览器地址栏打开。</p>
@@ -665,29 +645,17 @@
 
       <a id="downloadBtn" class="download-btn" href="https://gh-proxy.com/https://github.com/qq630199078/location-download/releases/download/v1.12.4/location-1.12.4.apk" download="位置速查1.12.4.apk" type="application/vnd.android.package-archive">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M4 20h16"></path></svg>
-        下载安卓安装包 <small>国内加速</small>
+        下载安卓安装包 <small>APK</small>
       </a>
       <p class="micro">下载完成后点开文件按提示安装；首次安装需允许“安装未知应用”。</p>
 
-      <div class="alt-links">
-        <a class="plain-link" href="https://ghfast.top/https://github.com/qq630199078/location-download/releases/download/v1.12.4/location-1.12.4.apk" download="位置速查1.12.4.apk">备用加速线路</a>
-        <span class="alt-sep" aria-hidden="true">·</span>
-        <a class="plain-link" href="https://github.com/qq630199078/location-download/releases/download/v1.12.4/location-1.12.4.apk" download="位置速查1.12.4.apk">官方线路（较慢）</a>
-      </div>
-      <p class="alt-note">主按钮走国内 GitHub 加速线路（第三方服务）。加速包已核对 SHA-256 与正式包一致；如某条线路失效，请换一条。</p>
+      <a id="altDownloadBtn" class="plain-link" href="https://ghfast.top/https://github.com/qq630199078/location-download/releases/download/v1.12.4/location-1.12.4.apk" download="位置速查1.12.4.apk">下载没有反应？换一个入口再试</a>
     </section>
 
-    <section class="stats" aria-label="内容规模">
-      <div class="stat"><b>149,123</b><span>条设备记录</span></div>
-      <div class="stat"><b>38,313</b><span>个流程图 KKS</span></div>
-      <div class="stat"><b>498</b><span>张流程图</span></div>
-      <div class="stat"><b>110</b><span>张厂房平面图</span></div>
-    </section>
-
-    <section class="block">
-      <h2>安装步骤</h2>
+    <section class="block" id="installBlock" aria-labelledby="installTitle">
+      <h2 id="installTitle">下载后怎么安装？</h2>
       <ol class="steps">
-        <li>点上面的 <b>“下载安卓安装包”</b>，等待浏览器下载完成。</li>
+        <li>在手机浏览器里打开本页，点 <b>“下载安卓安装包”</b>，等待下载完成。</li>
         <li>下载完成后，点击通知栏或下载列表里的 <b>APK 文件</b>。</li>
         <li>如果系统提示，请允许 <b>“安装未知应用”</b>（浏览器或文件管理器的安装权限）。</li>
         <li>安装完成后打开 <b>位置速查</b>，首次会看到 5 步新手教程。</li>
@@ -699,6 +667,13 @@
         <li><b>iPhone 不能安装 APK</b>；如你使用 iPhone，请联系管理员获取浏览器版或另行安装。</li>
       </ul>
       <p class="notice-line">这个页面只负责分发安装包；安装后的 APP 完全离线，不联网、不申请网络权限，也不会上传设备台账、照片或搜索记录。</p>
+    </section>
+
+    <section class="stats" aria-label="内容规模">
+      <div class="stat"><b>149,123</b><span>条设备记录</span></div>
+      <div class="stat"><b>38,313</b><span>个流程图 KKS</span></div>
+      <div class="stat"><b>498</b><span>张流程图</span></div>
+      <div class="stat"><b>110</b><span>张厂房平面图</span></div>
     </section>
 
     <details>
