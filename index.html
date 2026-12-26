@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f4f1e8">
+  <meta name="description" content="位置速查 1.12.4 安卓安装包下载：输入 KKS 码，离线查询设备位置、厂房平面图和流程图。">
+  <title>下载位置速查 1.12.4 · 安卓安装包</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E5146'/%3E%3Cpath fill='%23FFF9EE' d='M32 9c-8.8 0-16 7.2-16 16 0 11.6 16 30 16 30s16-18.4 16-30c0-8.8-7.2-16-16-16z'/%3E%3Ccircle cx='32' cy='25' r='6' fill='%23EAC98F'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --paper: #f4f1e8;
+      --card: #fffdf8;
+      --ink: #173a32;
+      --green: #0e5146;
+      --green-deep: #0a3f39;
+      --muted: #49655c;
+      --gold: #c99a4e;
+      --gold-deep: #8b6526;
+      --line: rgba(18, 75, 62, 0.16);
+      --line-strong: rgba(18, 75, 62, 0.28);
+      --shadow: 0 18px 48px rgba(10, 48, 40, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      background: var(--paper);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      min-height: 100vh;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", system-ui, sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      width: min(100% - 32px, 560px);
+      margin: 0 auto;
+      padding: 18px 0 calc(28px + env(safe-area-inset-bottom));
+    }
+
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 44px;
+      margin-bottom: 26px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    .pin {
+      width: 19px;
+      height: 19px;
+      flex: 0 0 auto;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .pin circle {
+      fill: var(--gold);
+      stroke: none;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 0 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 253, 248, 0.72);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--gold-deep);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--ink);
+      font-size: clamp(34px, 9.4vw, 46px);
+      font-weight: 800;
+      line-height: 1.24;
+      letter-spacing: -0.035em;
+    }
+
+    h1 span {
+      color: var(--green);
+    }
+
+    .lead {
+      margin: 16px 0 0;
+      color: #35544b;
+      font-size: 14px;
+      line-height: 1.85;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 8px;
+      margin-top: 18px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 0 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 253, 248, 0.72);
+      color: #2f5047;
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    .chip strong {
+      color: var(--green-deep);
+      font-weight: 700;
+    }
+
+    .download-card {
+      margin-top: 26px;
+      padding: 18px 16px 15px;
+      border: 1px solid rgba(234, 201, 143, 0.46);
+      border-radius: 24px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+
+    .app-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .app-icon {
+      width: 56px;
+      height: 56px;
+      flex: 0 0 auto;
+      border-radius: 14px;
+      box-shadow: 0 7px 16px rgba(10, 48, 40, 0.16);
+    }
+
+    .app-name {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .app-name strong {
+      display: block;
+      color: var(--ink);
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.35;
+    }
+
+    .app-name span {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .size-tag {
+      flex: 0 0 auto;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      text-align: right;
+      line-height: 1.5;
+    }
+
+    .size-tag b {
+      display: block;
+      color: var(--green-deep);
+      font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .download-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 54px;
+      margin-top: 17px;
+      padding: 0 16px;
+      border-radius: 15px;
+      background: var(--green);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      text-decoration: none;
+      box-shadow: 0 10px 22px rgba(14, 81, 70, 0.24);
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .download-btn:hover { background: var(--green-deep); }
+    .download-btn:active { transform: translateY(1px); }
+
+    .download-btn svg {
+      width: 20px;
+      height: 20px;
+      flex: 0 0 auto;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .download-btn small {
+      margin-left: 2px;
+      font-size: 11.5px;
+      font-weight: 600;
+      opacity: 0.8;
+    }
+
+    .micro {
+      margin: 10px 2px 0;
+      color: var(--muted);
+      font-size: 11.5px;
+      line-height: 1.7;
+      text-align: center;
+    }
+
+    .notice {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #fbf0dc;
+      color: #674a1a;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.7;
+    }
+
+    .plain-link {
+      display: inline-block;
+      margin-top: 10px;
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .plain-link:hover { color: var(--green-deep); }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      margin-top: 14px;
+    }
+
+    .stat {
+      min-width: 0;
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(255, 253, 248, 0.62);
+    }
+
+    .stat b {
+      display: block;
+      color: var(--green-deep);
+      font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    section.block {
+      margin-top: 28px;
+    }
+
+    h2 {
+      margin: 0 0 11px;
+      color: var(--ink);
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .steps {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: step;
+    }
+
+    .steps li {
+      position: relative;
+      min-height: 28px;
+      margin: 0 0 9px;
+      padding-left: 34px;
+      color: #35544b;
+      font-size: 13px;
+      line-height: 1.75;
+      counter-increment: step;
+    }
+
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 1px;
+      display: grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--green);
+      color: #fff;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .steps li b { color: var(--green-deep); }
+
+    .tips {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .tips li {
+      position: relative;
+      margin: 0 0 8px;
+      padding-left: 16px;
+      color: #35544b;
+      font-size: 12.5px;
+      line-height: 1.75;
+    }
+
+    .tips li::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 0.72em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    .tips li b { color: var(--green-deep); }
+
+    .notice-line {
+      margin-top: 13px;
+      padding: 10px 12px;
+      border-left: 3px solid var(--gold);
+      border-radius: 0 10px 10px 0;
+      background: rgba(234, 201, 143, 0.18);
+      color: #5c4a2e;
+      font-size: 12px;
+      line-height: 1.75;
+    }
+
+    details {
+      margin-top: 20px;
+      border-top: 1px solid var(--line);
+      padding-top: 13px;
+    }
+
+    summary {
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .hash {
+      margin: 9px 0 0;
+      padding: 10px 11px;
+      border-radius: 10px;
+      background: rgba(18, 75, 62, 0.055);
+      color: #446157;
+      font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+      font-size: 10.5px;
+      line-height: 1.7;
+      word-break: break-all;
+    }
+
+    footer {
+      margin-top: 26px;
+      padding-top: 13px;
+      border-top: 1px solid var(--line);
+      color: #667d74;
+      font-size: 11px;
+      line-height: 1.8;
+    }
+
+    footer .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+    }
+
+    .copy-btn {
+      min-height: 36px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--green);
+      font: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover { border-color: var(--line-strong); }
+
+    @media (min-width: 420px) {
+      .page { padding-top: 24px; }
+      .download-card { padding: 22px 20px 18px; }
+      .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .stat b { font-size: 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .download-btn { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="top">
+      <div class="brand">
+        <svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-12A7 7 0 0 0 5 9c0 5.8 7 12 7 12Z"></path><circle cx="12" cy="9" r="2.5"></circle></svg>
+        <span>位置速查</span>
+      </div>
+      <span class="badge">内部下载页</span>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">离线设备位置速查</p>
+      <h1>扫码，把<span>位置速查</span><br>装进手机</h1>
+      <p class="lead">输入 KKS 码，快速找到设备位置、厂房平面图和流程图。安装后完全离线使用，不需要联网。</p>
+      <div class="meta-row">
+        <span class="chip"><strong>v1.12.4</strong></span>
+        <span class="chip">更新 2026-12-21</span>
+        <span class="chip">Android 7.0 及以上</span>
+        <span class="chip">离线可用</span>
+      </div>
+    </section>
+
+    <section class="download-card" aria-label="下载安卓安装包">
+      <div class="app-row">
+        <svg class="app-icon" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0E5146"></rect>
+          <path fill="#FFF9EE" d="M32 9c-8.8 0-16 7.2-16 16 0 11.6 16 30 16 30s16-18.4 16-30c0-8.8-7.2-16-16-16z"></path>
+          <circle cx="32" cy="25" r="6" fill="#EAC98F"></circle>
+        </svg>
+        <div class="app-name">
+          <strong>位置速查 安卓版</strong>
+          <span>v1.12.4 · 离线安装包</span>
+        </div>
+        <div class="size-tag"><b>69.2 MiB</b>72,577,466 字节</div>
+      </div>
+
+      <a id="downloadBtn" class="download-btn" href="location-1.12.4.apk" download="位置速查1.12.4.apk" type="application/vnd.android.package-archive">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M4 20h16"></path></svg>
+        下载安卓安装包 <small>APK</small>
+      </a>
+      <p class="micro">下载完成后点开文件按提示安装；首次安装需允许“安装未知应用”。</p>
+
+      <div id="wechatTip" class="notice" hidden>检测到你在微信内打开：请点右上角「···」→「在浏览器打开」，再点上面的下载按钮。</div>
+      <a class="plain-link" href="location-1.12.4.apk" download="位置速查1.12.4.apk">下载没有反应？点这里直接下载</a>
+    </section>
+
+    <section class="stats" aria-label="内容规模">
+      <div class="stat"><b>149,123</b><span>条设备记录</span></div>
+      <div class="stat"><b>38,313</b><span>个流程图 KKS</span></div>
+      <div class="stat"><b>498</b><span>张流程图</span></div>
+      <div class="stat"><b>110</b><span>张厂房平面图</span></div>
+    </section>
+
+    <section class="block">
+      <h2>安装步骤</h2>
+      <ol class="steps">
+        <li>点上面的 <b>“下载安卓安装包”</b>，等待浏览器下载完成。</li>
+        <li>下载完成后，点击通知栏或下载列表里的 <b>APK 文件</b>。</li>
+        <li>如果系统提示，请允许 <b>“安装未知应用”</b>（浏览器或文件管理器的安装权限）。</li>
+        <li>安装完成后打开 <b>位置速查</b>，首次会看到 5 步新手教程。</li>
+      </ol>
+      <ul class="tips">
+        <li><b>建议用手机自带浏览器 / 系统相机扫码</b>；若从微信打开，请点右上角「···」→「在浏览器打开」。</li>
+        <li>微信里直接接收 APK 文件会被改名为 <b>.apk.1</b>，本页下载的是正常的 <b>.apk</b> 文件，不需要改名。</li>
+        <li>安卓手机可能提示“未知来源/可能存在风险”，确认是本页安装包后选择“仍要安装”。</li>
+        <li><b>iPhone 不能安装 APK</b>；如你使用 iPhone，请联系管理员获取浏览器版或另行安装。</li>
+      </ul>
+      <p class="notice-line">这个页面只负责分发安装包；安装后的 APP 完全离线，不联网、不申请网络权限，也不会上传设备台账、照片或搜索记录。</p>
+    </section>
+
+    <details>
+      <summary>文件校验信息（点开）</summary>
+      <p class="hash">文件名：位置速查1.12.4.apk（页面内为 location-1.12.4.apk）<br>大小：72,577,466 字节（69.2 MiB）<br>版本：1.12.4 / versionCode 19<br>更新日期：2026-12-21<br>SHA-256：a79ba3f6159ced862757af555827e132c6145597a5011159cb0f065eb2a84e25</p>
+    </details>
+
+    <footer>
+      <div class="footer-row">
+        <span>位置速查 v1.12.4 · 仅用于内部同事下载 · 离线运行</span>
+        <button type="button" id="copyBtn" class="copy-btn">复制本页链接</button>
+      </div>
+      <p style="margin:8px 0 0;">如链接打不开或下载中断，请刷新页面后重试，或联系分享人获取新的链接。</p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var tip = document.getElementById('wechatTip');
+      var ua = navigator.userAgent || '';
+      if (/MicroMessenger/i.test(ua) && tip) {
+        tip.hidden = false;
+      }
+      var copyBtn = document.getElementById('copyBtn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          var url = window.location.href;
+          function done() {
+            copyBtn.textContent = '已复制链接';
+            window.setTimeout(function () { copyBtn.textContent = '复制本页链接'; }, 1800);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(function () { window.prompt('复制本页链接：', url); });
+          } else {
+            window.prompt('复制本页链接：', url);
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
