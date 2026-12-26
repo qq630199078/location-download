@@ -162,6 +162,121 @@
       box-shadow: var(--shadow);
     }
 
+    html.is-wechat #downloadCard {
+      display: none;
+    }
+
+    .wechat-guide {
+      margin-top: 26px;
+      padding: 19px 17px 16px;
+      border: 1px solid rgba(201, 154, 78, 0.55);
+      border-radius: 24px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+
+    .wechat-guide[hidden] {
+      display: none !important;
+    }
+
+    .wg-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .wg-tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 0 11px;
+      border-radius: 999px;
+      background: #fbf0dc;
+      color: #765724;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .wg-version {
+      color: var(--muted);
+      font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .wechat-guide h2 {
+      margin: 14px 0 0;
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+    }
+
+    .wg-lead {
+      margin: 9px 0 0;
+      color: #35544b;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .wg-steps {
+      display: grid;
+      gap: 8px;
+      margin-top: 15px;
+    }
+
+    .wg-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 11px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: rgba(244, 241, 232, 0.56);
+    }
+
+    .wg-num {
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      width: 26px;
+      height: 26px;
+      margin-top: 1px;
+      border-radius: 50%;
+      background: var(--green);
+      color: #ffffff;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .wg-step b {
+      display: block;
+      color: var(--green-deep);
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.55;
+    }
+
+    .wg-step small {
+      display: block;
+      margin-top: 1px;
+      color: var(--muted);
+      font-size: 11.5px;
+      line-height: 1.55;
+    }
+
+    .wg-copy {
+      width: 100%;
+      margin-top: 15px;
+      border: 0;
+      font: inherit;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
     .app-row {
       display: flex;
       align-items: center;
@@ -500,7 +615,23 @@
       </div>
     </section>
 
-    <section class="download-card" aria-label="下载安卓安装包">
+    <section id="wechatGuide" class="wechat-guide" hidden aria-label="微信内打开提示">
+      <div class="wg-top">
+        <span class="wg-tag">微信内打开</span>
+        <span class="wg-version">v1.12.4 · 安卓版</span>
+      </div>
+      <h2>在微信里，这样下载</h2>
+      <p class="wg-lead">微信不允许网页直接下载 APK 安装包。请用微信右上角的菜单，改用手机浏览器打开本页，再点下载。</p>
+      <div class="wg-steps">
+        <div class="wg-step"><span class="wg-num">1</span><div><b>点右上角「···」</b><small>在微信窗口的最右上角</small></div></div>
+        <div class="wg-step"><span class="wg-num">2</span><div><b>点「在浏览器打开」</b><small>选择手机自带的浏览器</small></div></div>
+        <div class="wg-step"><span class="wg-num">3</span><div><b>点「下载安卓安装包」</b><small>浏览器里下载，文件名是正常的 .apk</small></div></div>
+      </div>
+      <button type="button" id="copyWechatLink" class="download-btn wg-copy">复制本页链接</button>
+      <p class="micro">复制后也可以粘贴到手机浏览器地址栏打开。</p>
+    </section>
+
+    <section id="downloadCard" class="download-card" aria-label="下载安卓安装包">
       <div class="app-row">
         <svg class="app-icon" viewBox="0 0 64 64" aria-hidden="true">
           <rect width="64" height="64" rx="14" fill="#0E5146"></rect>
@@ -520,7 +651,6 @@
       </a>
       <p class="micro">下载完成后点开文件按提示安装；首次安装需允许“安装未知应用”。</p>
 
-      <div id="wechatTip" class="notice" hidden>检测到你在微信内打开：请点右上角「···」→「在浏览器打开」，再点上面的下载按钮。</div>
       <a class="plain-link" href="https://github.com/qq630199078/location-download/releases/download/v1.12.4/location-1.12.4.apk" download="位置速查1.12.4.apk">下载没有反应？点这里直接下载</a>
     </section>
 
@@ -564,26 +694,52 @@
 
   <script>
     (function () {
-      var tip = document.getElementById('wechatTip');
       var ua = navigator.userAgent || '';
-      if (/MicroMessenger/i.test(ua) && tip) {
-        tip.hidden = false;
+      var isWechat = /MicroMessenger/i.test(ua);
+      var guide = document.getElementById('wechatGuide');
+      if (isWechat) {
+        document.documentElement.classList.add('is-wechat');
+        if (guide) guide.hidden = false;
       }
-      var copyBtn = document.getElementById('copyBtn');
-      if (copyBtn) {
-        copyBtn.addEventListener('click', function () {
-          var url = window.location.href;
-          function done() {
-            copyBtn.textContent = '已复制链接';
-            window.setTimeout(function () { copyBtn.textContent = '复制本页链接'; }, 1800);
-          }
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(url).then(done).catch(function () { window.prompt('复制本页链接：', url); });
-          } else {
-            window.prompt('复制本页链接：', url);
-          }
-        });
+
+      function copyPageUrl(button) {
+        var url = window.location.href;
+        var original = button.getAttribute('data-label') || button.textContent;
+        button.setAttribute('data-label', original);
+        function done() {
+          button.textContent = '已复制，去浏览器粘贴';
+          window.setTimeout(function () { button.textContent = original; }, 2000);
+        }
+        function fallback() {
+          var area = document.createElement('textarea');
+          area.value = url;
+          area.setAttribute('readonly', '');
+          area.style.position = 'fixed';
+          area.style.left = '-9999px';
+          area.style.top = '0';
+          document.body.appendChild(area);
+          area.select();
+          area.setSelectionRange(0, url.length);
+          var ok = false;
+          try { ok = document.execCommand('copy'); } catch (error) { ok = false; }
+          document.body.removeChild(area);
+          if (ok) done(); else window.prompt('复制本页链接：', url);
+        }
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(url).then(done).catch(fallback);
+        } else {
+          fallback();
+        }
       }
+
+      ['copyBtn', 'copyWechatLink'].forEach(function (id) {
+        var button = document.getElementById(id);
+        if (button) {
+          button.addEventListener('click', function () {
+            copyPageUrl(button);
+          });
+        }
+      });
     })();
   </script>
 </body>
